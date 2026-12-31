@@ -1,0 +1,43 @@
+# -------- RL Setting Parameters --------
+LearningControl:
+  env: 'i3a3l3'
+  training: True
+  # run_step and test_step default to UnityEnv/EnvInfo.yaml.
+  print_interval: 1 # episode counts
+  save_interval: 5 # model checkpoint save episode interval
+  rule_based_test:
+    enabled: True
+    after_episode: 20
+    every_episodes: 20 # must be divisible by save_interval
+    episodes_per_seed: 20
+    seeds: [1001, 1002, 1003, 1004, 1005]
+    worker_id: null # null = training worker ID + 100
+    policy_mode: 'native' # use each algorithm's normal test-time policy
+    execution_mode: 'queue' # checkpoint now; evaluate in a separate worker
+    time_scale: 20.0
+    max_steps_per_episode: 0 # 0 = use the Unity episode limit
+    graphics: False
+    use_gpu: True
+    max_retries: 2 # resume completed seeds after transient failures
+# ------ Game & learner Parameters ------ [Blue(team0), Red(team1)] Learning Sequence Setting
+Framework: ["marl", "rba"]
+Algorithm: ["irf", "qmix"] # algorithm - irf, coma, cds, qmix
+train_mode: [True, False]
+load_model: [False, False]
+load_path: 
+ - 'results/MARLvsRSA/i3a3l3/irf/team0MARL-liir' #team[0]
+ - 'results/MARLvsRSA/i3a3l3/qmix/0805/024210/team0MARL-qmix' #team[1]
+# - 'results/MARLvsRSA/i3a3l3/irf/team0MARL-liir'
+# recommend absolute path (trained model in hugging face : Trueflow/IRF-artifacts)
+# lambda=0 training model require test.
+# Traning Parameter
+grad_norm_clip: 10 # gradient clipping
+gamma: 0.99 # discount factor
+optimiser: "Adam" # recommend Adam
+optimiser_param: # Adam, RMSprop
+  Adam:
+    lr: 1.5e-4
+  RMSprop:
+    lr: 1.0e-4
+    eps: 0.1
+    alpha: 0.99

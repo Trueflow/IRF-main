@@ -1,0 +1,12 @@
+.venv/
+.uv-cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+src/results/
+batch_logs/
+*.log
+
+# Unity builds are distributed as archives with the experimental artifacts.
+/src/UnityEnv/Linux/
+/src/UnityEnv/Windows/

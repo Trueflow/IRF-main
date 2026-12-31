@@ -1,0 +1,28 @@
+﻿# poca(MA-POCA) hyperparameter
+use_next_state: True
+use_last_action: False # actor use last action.
+test_greedy: True
+# ML-Agents PPO/MA-POCA samples directly from the masked categorical policy;
+# exploration is provided by policy entropy, not an external epsilon override.
+epsilon_start: 0.0
+epsilon_finish: 0.0
+epsilon_anneal_episodes: 1
+epsilon_update_interval: disabled
+
+embadding_dim: 512 # Linear Layer Dim
+td_lambda: 0.95
+gamma: 0.99 # discount factor
+
+# PPO update settings. ppo_batch_size is counted in environment timesteps;
+# recurrent minibatches contain contiguous ppo_sequence_length chunks.
+ppo_epochs: 1
+ppo_batch_size: 1024
+ppo_sequence_length: 16
+entropy_coef: 0.005
+value_loss_coef: 0.5
+baseline_loss_coef: 0.25
+
+# HyperParameter - Transformer
+num_heads: 2 # Critic - Transformer 모델의 헤드 수
+embed_dim: 32
+clip_eps: 0.2 # ma-poca actor_loss에 적용되는 epsilon

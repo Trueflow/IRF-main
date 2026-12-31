@@ -1,0 +1,14 @@
+﻿# coma hyperparameter
+use_next_state: False 
+use_last_action: False # actor use last action
+mask_before_softmax: False # Match the original PyMARL COMA policy path
+test_greedy: True
+epsilon_start: 0.5
+epsilon_finish: 0.01
+epsilon_anneal_episodes: 100
+epsilon_update_interval: episode
+target_update_interval: 3
+
+embadding_dim: 512 # Linear Layer Dim
+td_lambda: 0.9
+gamma: 0.99 # discount factor
